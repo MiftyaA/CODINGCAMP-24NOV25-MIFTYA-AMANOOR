@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Todo List - Miftya Amanoor</title>
+        
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <link rel="stylesheet" a href="css/style.css">
+    </head>
+    <body class="bg-[#1c2231]" >
+        <!--header-->
+        <header><h1 class="text-4xl font-semibold text-white mb-7">My Todo List</h1></header>
+
+        <!--main content-->
+        <main class="w-[550px] bg-[#7f7f7f] p-8 rounded-2xl shadow-xl">
+            <section class="flex justify-betwen mb-5">
+            <!--input area-->
+                <form>
+                    <!--form-->
+                    <input type="text" id="todo-input" placeholder="Enter a new todo item" 
+                    class="bg-[#1c2231] pl-7 pr-5 pt-3 pb-3 rounded-xl text-white outline-none">
+
+                    <input id="dateInput" type="date"
+                    class="pl-6 pr-8 pt-3 pb-3 rounded-xl bg-[#1c2231] text-[#7f7f7f] outline-none" />
+                    
+                    <!--button-->
+                    <button id="addBtn" type="button"
+                    class="bg-[#B0A1BA] pl-5 pr-5 pb-3 pt-3 rounded-xl text-[#1c2231] text-bold" onclick="validateForm();">+</button>
+                </form>
+            </section>
+            
+            <!--button area-->
+            <section class="flex justify-between">
+                <!--button filter-->
+                <button id="filterBtn" type="button" 
+                class="bg-[#2a2a2a] p-3 rounded-2xl text-[#B0A1BA] font-semibold outline-none" onclick="filterTodos();">FILTER</button>
+                <!--button delete-->
+                <button id="deleteBtn" type="button"
+                class="bg-[#B0A1BA] p-3 rounded-2xl text-[#2a2a2a] font-semibold outline-none" onclick="deleteTodo(index);">DELETE</button>
+            </section>
+
+             <!--table-->
+             <article  class="mt-3 rounded-2xl overflow-hidden bg-[#1c2231]">
+                <table class="w-115 text-white ">
+                    <thead>
+                        <tr">
+                            <th class="p-3">TASK</th>
+                            <th class="p-3">DUE DATE</th>
+                            <th class="p-3">STATUS</th>
+                            <th class="p-3">ACTION</th>   
+                        </tr> 
+                    </thead>
+
+                     <tbody id="todoList bg-[#121624]">
+                        <tr>
+                            <td colspan="4" class="text-gray-400 text-center py-5">
+                                No task found
+                            </td>
+                         </tr>
+                    </tbody>
+                </table>
+            </article>
+        </main>
+        <script src="js/script.js"></script>
+    </body>
+</html>
